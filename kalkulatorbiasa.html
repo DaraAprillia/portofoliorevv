@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator — Dara Aprillia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo">DARA</a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portofolio.html">Portfolio</a></li>
+            <li><a href="Work.html" class="active">Project</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger"><i class='bx bx-menu'></i></button>
+    </nav>
+
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="calc-display">
+                <div class="calc-expr" id="calcExpr"></div>
+                <input type="text" id="inputBox" placeholder="0" readonly>
+            </div>
+            <div class="calc-grid">
+                <button class="calc-btn fn" data-val="AC">AC</button>
+                <button class="calc-btn fn" data-val="DE">⌫</button>
+                <button class="calc-btn fn" data-val="%">%</button>
+                <button class="calc-btn op" data-val="/">÷</button>
+
+                <button class="calc-btn num" data-val="7">7</button>
+                <button class="calc-btn num" data-val="8">8</button>
+                <button class="calc-btn num" data-val="9">9</button>
+                <button class="calc-btn op" data-val="*">×</button>
+
+                <button class="calc-btn num" data-val="4">4</button>
+                <button class="calc-btn num" data-val="5">5</button>
+                <button class="calc-btn num" data-val="6">6</button>
+                <button class="calc-btn op" data-val="-">−</button>
+
+                <button class="calc-btn num" data-val="1">1</button>
+                <button class="calc-btn num" data-val="2">2</button>
+                <button class="calc-btn num" data-val="3">3</button>
+                <button class="calc-btn op" data-val="+">+</button>
+
+                <button class="calc-btn num" data-val="0">0</button>
+                <button class="calc-btn num" data-val=".">.</button>
+                <button class="calc-btn eq" data-val="=">=</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2024 <strong>Dara Aprillia</strong> — Bogor, Indonesia</p>
+    </footer>
+
+    <script>
+    let expr = '';
+    const input = document.getElementById('inputBox');
+    const exprEl = document.getElementById('calcExpr');
+
+    document.querySelectorAll('.calc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const val = btn.dataset.val;
+            if (val === 'AC') {
+                expr = ''; input.value = ''; exprEl.textContent = '';
+            } else if (val === 'DE') {
+                expr = expr.slice(0, -1);
+                input.value = expr || '';
+            } else if (val === '=') {
+                try {
+                    exprEl.textContent = expr + ' =';
+                    expr = String(eval(expr));
+                    input.value = expr;
+                } catch { input.value = 'Error'; expr = ''; }
+            } else {
+                expr += val;
+                input.value = expr;
+            }
+        });
+    });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>
